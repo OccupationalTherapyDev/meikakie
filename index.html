@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mercy Kakie – Occupational Therapy</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --cream: #fdf6ee;
+    --sand: #f0e6d3;
+    --teal: #2a7c7c;
+    --teal-light: #3d9f9f;
+    --teal-pale: #e0f2f2;
+    --gold: #c8922a;
+    --gold-light: #f0c97a;
+    --brown: #5a3e28;
+    --text: #2d2d2d;
+  }
+
+  body {
+    background: #d4c8b8;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 40px;
+    padding: 40px 20px;
+    font-family: 'DM Sans', sans-serif;
+  }
+
+  .card {
+    width: 100%;
+    max-width: 600px;
+    background: var(--cream);
+    border-radius: 24px;
+    overflow: hidden;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.18);
+    animation: fadeUp 0.7s ease both;
+  }
+  .card:nth-child(2) { animation-delay: 0.15s; }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ── HEADER ── */
+  .header {
+    background: linear-gradient(135deg, var(--teal) 0%, #1d5f5f 100%);
+    padding: 36px 32px 28px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .header::before {
+    content: '';
+    position: absolute;
+    top: -60px; right: -60px;
+    width: 200px; height: 200px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.06);
+  }
+  .header::after {
+    content: '';
+    position: absolute;
+    bottom: -40px; left: -40px;
+    width: 150px; height: 150px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.05);
+  }
+
+  .stars { color: var(--gold-light); font-size: 22px; letter-spacing: 4px; margin-bottom: 8px; }
+
+  .header h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(22px, 5vw, 32px);
+    font-weight: 900;
+    color: #fff;
+    line-height: 1.15;
+    letter-spacing: 0.5px;
+  }
+  .header h1 span { color: var(--gold-light); }
+
+  .tagline {
+    margin-top: 10px;
+    color: rgba(255,255,255,0.75);
+    font-size: 14px;
+    font-weight: 300;
+    letter-spacing: 1px;
+    font-style: italic;
+  }
+
+  /* ── CONTACT STRIP ── */
+  .contact-strip {
+    background: var(--sand);
+    padding: 18px 28px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px 24px;
+    align-items: center;
+    border-bottom: 1px solid rgba(0,0,0,0.07);
+  }
+  .contact-item {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    font-size: 13px;
+    color: var(--brown);
+  }
+  .contact-item strong { color: var(--teal); font-weight: 600; }
+  .contact-item .icon { font-size: 16px; }
+
+  /* ── BODY ── */
+  .body { padding: 28px 28px 20px; }
+
+  .section-title {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-family: 'Playfair Display', serif;
+    font-size: 18px;
+    color: var(--teal);
+    margin-bottom: 14px;
+    font-weight: 700;
+  }
+  .section-title .icon { font-size: 22px; }
+
+  .grid-2 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    margin-bottom: 24px;
+  }
+
+  .list-box {
+    background: var(--teal-pale);
+    border-radius: 16px;
+    padding: 18px 20px;
+    border-left: 4px solid var(--teal);
+  }
+  .list-box.gold-box {
+    background: #fdf3e0;
+    border-left-color: var(--gold);
+  }
+
+  .list-box ul { list-style: none; }
+  .list-box ul li {
+    font-size: 13px;
+    color: var(--text);
+    padding: 5px 0;
+    display: flex;
+    gap: 8px;
+    align-items: flex-start;
+    line-height: 1.4;
+    border-bottom: 1px solid rgba(0,0,0,0.06);
+  }
+  .list-box ul li:last-child { border-bottom: none; }
+  .list-box ul li::before {
+    content: '✓';
+    color: var(--teal);
+    font-weight: 700;
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+  .gold-box ul li::before { color: var(--gold); }
+
+  /* ── FULL-WIDTH CONDITION BOX ── */
+  .conditions-full {
+    background: var(--teal-pale);
+    border-radius: 16px;
+    padding: 18px 20px;
+    border-left: 4px solid var(--teal);
+    margin-bottom: 24px;
+  }
+  .conditions-full ul {
+    list-style: none;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0;
+  }
+  .conditions-full ul li {
+    font-size: 13px;
+    color: var(--text);
+    padding: 5px 0;
+    display: flex;
+    gap: 8px;
+    align-items: flex-start;
+    line-height: 1.4;
+    border-bottom: 1px solid rgba(0,0,0,0.06);
+  }
+  .conditions-full ul li:last-child { border-bottom: none; }
+  .conditions-full ul li:nth-last-child(2):nth-child(odd) { border-bottom: none; }
+  .conditions-full ul li::before {
+    content: '✓';
+    color: var(--teal);
+    font-weight: 700;
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+
+  /* ── QUOTE ── */
+  .quote-banner {
+    background: linear-gradient(135deg, var(--teal) 0%, #1d5f5f 100%);
+    border-radius: 14px;
+    padding: 18px 22px;
+    text-align: center;
+    color: #fff;
+    font-style: italic;
+    font-size: 14px;
+    line-height: 1.6;
+    margin-bottom: 20px;
+  }
+  .quote-banner strong { color: var(--gold-light); font-style: normal; }
+
+  /* ── BOOK BOX ── */
+  .book-box {
+    background: var(--sand);
+    border-radius: 16px;
+    padding: 18px 22px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+    border: 2px solid var(--gold-light);
+  }
+  .book-label {
+    font-family: 'Playfair Display', serif;
+    font-size: 20px;
+    color: var(--gold);
+    font-weight: 700;
+  }
+  .book-label span { color: var(--teal); font-size: 22px; }
+  .book-contacts { display: flex; flex-direction: column; gap: 5px; }
+  .book-contacts a {
+    text-decoration: none;
+    color: var(--teal);
+    font-weight: 600;
+    font-size: 13.5px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .book-contacts a:hover { color: var(--gold); }
+
+  /* ── FOOTER ── */
+  .footer {
+    background: linear-gradient(90deg, var(--teal) 0%, var(--teal-light) 100%);
+    padding: 14px 24px;
+    text-align: center;
+    color: rgba(255,255,255,0.85);
+    font-size: 12.5px;
+    font-style: italic;
+    letter-spacing: 0.5px;
+  }
+
+  /* children card accent */
+  .card.children .header {
+    background: linear-gradient(135deg, #3a8f5e 0%, #266142 100%);
+  }
+  .card.children .list-box { background: #e8f5ef; border-left-color: #3a8f5e; }
+  .card.children .list-box ul li::before { color: #3a8f5e; }
+  .card.children .conditions-full { background: #e8f5ef; border-left-color: #3a8f5e; }
+  .card.children .conditions-full ul li::before { color: #3a8f5e; }
+  .card.children .section-title { color: #3a8f5e; }
+  .card.children .quote-banner { background: linear-gradient(135deg, #3a8f5e 0%, #266142 100%); }
+  .card.children .book-contacts a { color: #3a8f5e; }
+  .card.children .footer { background: linear-gradient(90deg, #3a8f5e 0%, #4db37e 100%); }
+  .card.children .book-box { border-color: #a5d6b5; }
+</style>
+</head>
+<body>
+
+<!-- ═══════════════ ADULTS CARD ═══════════════ -->
+<div class="card adults">
+  <div class="header">
+    <div class="stars">★ ★ ★</div>
+    <h1>Occupational Therapy<br><span>for Adults</span></h1>
+    <p class="tagline">Restoring function, independence & quality of life</p>
+  </div>
+
+  <div class="contact-strip">
+    <div class="contact-item"><span class="icon">👩‍⚕️</span> <strong>Mercy Kakie</strong> — Occupational Therapist</div>
+    <div class="contact-item"><span class="icon">📍</span> Kenya</div>
+    <div class="contact-item"><span class="icon">📱</span> <strong>0743 474 796 / 0735 898 833</strong></div>
+    <div class="contact-item"><span class="icon">📸</span> Instagram: <strong>@Miss_Kakie</strong></div>
+  </div>
+
+  <div class="body">
+    <div class="grid-2">
+      <div>
+        <div class="section-title"><span class="icon">🤝</span> What I Help With</div>
+        <div class="list-box">
+          <ul>
+            <li>Upper limb & hand function</li>
+            <li>Daily living skills (dressing, bathing, meal prep)</li>
+            <li>Cognitive rehab (memory, attention, problem-solving)</li>
+            <li>Home & community reintegration</li>
+            <li>Mobility & fall prevention</li>
+          </ul>
+        </div>
+      </div>
+      <div>
+        <div class="section-title"><span class="icon">📋</span> Conditions</div>
+        <div class="list-box gold-box">
+          <ul>
+            <li>Stroke</li>
+            <li>Brain injury</li>
+            <li>Parkinson's disease</li>
+            <li>Spinal cord injury / MS</li>
+            <li>Orthopaedic rehab</li>
+            <li>Arthritis & chronic pain</li>
+            <li>Deconditioning</li>
+            <li>Speech & feeding difficulties</li>
+            <li>Mild cognitive impairments</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="quote-banner">
+      "Helping you reclaim everyday independence through <strong>meaningful activity!</strong>"
+    </div>
+
+    <div class="book-box">
+      <div>
+        <div class="book-label"><span>⭐</span> Book Today!</div>
+        <p style="font-size:12px; color:#888; margin-top:4px;">DM or WhatsApp to schedule</p>
+      </div>
+      <div class="book-contacts">
+        <a href="#">📱 0743 474 796 / 0735 898 833</a>
+        <a href="#">📸 @Miss_Kakie on Instagram</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer">"Helping you reclaim everyday independence through meaningful activity!"</div>
+</div>
+
+
+<!-- ═══════════════ CHILDREN CARD ═══════════════ -->
+<div class="card children">
+  <div class="header">
+    <div class="stars">★ ★ ★</div>
+    <h1>Occupational Therapy<br><span>for Children</span></h1>
+    <p class="tagline">Supporting independence, confidence & daily living</p>
+  </div>
+
+  <div class="contact-strip">
+    <div class="contact-item"><span class="icon">👩‍⚕️</span> <strong>Mercy Kakie</strong> — Occupational Therapist</div>
+    <div class="contact-item"><span class="icon">📍</span> Kenya</div>
+    <div class="contact-item"><span class="icon">📱</span> <strong>0743 474 796 / 0735 898 833</strong></div>
+    <div class="contact-item"><span class="icon">📸</span> Instagram: <strong>@Miss_Kakie</strong></div>
+  </div>
+
+  <div class="body">
+    <div class="grid-2">
+      <div>
+        <div class="section-title"><span class="icon">🧩</span> What I Help With</div>
+        <div class="list-box">
+          <ul>
+            <li>Daily living skills (self-care, routines)</li>
+            <li>Sensory processing & behaviour support</li>
+            <li>Fine & gross motor skills development</li>
+            <li>School readiness & academic support</li>
+            <li>Play & social skills development</li>
+          </ul>
+        </div>
+      </div>
+      <div>
+        <div class="section-title"><span class="icon">📋</span> Conditions</div>
+        <div class="list-box gold-box" style="background:#e8f5ef; border-left-color:#3a8f5e;">
+          <ul>
+            <li>Autism & sensory processing disorders</li>
+            <li>Cerebral palsy (CP)</li>
+            <li>Down syndrome</li>
+            <li>ADHD & learning disabilities</li>
+            <li>Developmental delays</li>
+            <li>Global developmental disorders</li>
+            <li>Williams syndrome, Fragile X</li>
+            <li>Coordination difficulties / Dyspraxia</li>
+            <li>Speech & feeding difficulties</li>
+            <li>Mild cognitive impairments</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="quote-banner">
+      "Helping your child live their best everyday life through <strong>meaningful activity!</strong>"
+    </div>
+
+    <div class="book-box">
+      <div>
+        <div class="book-label"><span>⭐</span> Book Today!</div>
+        <p style="font-size:12px; color:#888; margin-top:4px;">DM or WhatsApp to schedule</p>
+      </div>
+      <div class="book-contacts">
+        <a href="#">📱 0743 474 796 / 0735 898 833</a>
+        <a href="#">📸 @Miss_Kakie on Instagram</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer">"Helping your child live their best everyday life through meaningful activity!"</div>
+</div>
+
+</body>
+</html>
